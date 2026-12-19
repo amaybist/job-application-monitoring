@@ -35,6 +35,11 @@ export function ApplicationForm({
 }: ApplicationFormProps) {
   const isEdit = Boolean(application)
 
+  const statusItems = STATUSES.map((s) => ({
+    value: s,
+    label: STATUS_LABELS[s],
+  }))
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
@@ -79,14 +84,18 @@ export function ApplicationForm({
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="grid gap-2">
               <Label htmlFor="status">Status</Label>
-              <Select name="status" defaultValue={application?.status ?? "applied"}>
+              <Select
+                items={statusItems}
+                name="status"
+                defaultValue={application?.status ?? "applied"}
+              >
                 <SelectTrigger id="status" className="w-full">
                   <SelectValue placeholder="Choose a status" />
                 </SelectTrigger>
                 <SelectContent>
-                  {STATUSES.map((status) => (
-                    <SelectItem key={status} value={status}>
-                      {STATUS_LABELS[status]}
+                  {statusItems.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
                     </SelectItem>
                   ))}
                 </SelectContent>

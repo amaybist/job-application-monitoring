@@ -30,6 +30,11 @@ export function ApplicationsList({
     return matchesQuery && matchesStatus
   })
 
+  const statusItems = [
+    { value: "all", label: "All statuses" },
+    ...STATUSES.map((s) => ({ value: s, label: STATUS_LABELS[s] })),
+  ]
+
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row">
@@ -44,15 +49,18 @@ export function ApplicationsList({
           />
         </div>
 
-        <Select value={status} onValueChange={(value) => setStatus(value ?? "all")}>
+        <Select
+          items={statusItems}
+          value={status}
+          onValueChange={(value) => setStatus(value ?? "all")}
+        >
           <SelectTrigger className="w-full sm:w-48" aria-label="Filter by status">
             <SelectValue placeholder="All statuses" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All statuses</SelectItem>
-            {STATUSES.map((s) => (
-              <SelectItem key={s} value={s}>
-                {STATUS_LABELS[s]}
+            {statusItems.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
               </SelectItem>
             ))}
           </SelectContent>
