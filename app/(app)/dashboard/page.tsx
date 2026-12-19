@@ -1,12 +1,35 @@
 import { Briefcase, CalendarCheck, Gift, TrendingUp } from "lucide-react"
 
 import { AddApplicationButton } from "@/components/add-application-button"
-import { ApplicationsTable } from "@/components/applications-table"
 import { PageHeader } from "@/components/page-header"
 import { StatCard } from "@/components/stat-card"
+import { StatusBadge } from "@/components/status-badge"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { mockApplications } from "@/lib/mock-data"
 
 export default function DashboardPage() {
+  const applied = mockApplications.filter((a) => a.status !== "wishlist")
+  const interviews = mockApplications.filter((a) => a.status === "interview").length
+  const offers = mockApplications.filter((a) => a.status === "offer").length
+  const rejected = mockApplications.filter((a) => a.status === "rejected").length
+
+  const responses = interviews + offers + rejected
+  const responseRate =
+    applied.length === 0
+      ? "—"
+      : Math.round((responses / applied.length) * 100) + "%"
+
+  const recent = [...mockApplications]
+    .filter((a) => a.appliedOn)
+    .sort((a, b) => (b.appliedOn ?? "").localeCompare(a.appliedOn ?? ""))
+    .slice(0, 5)
+
   return (
     <div>
       <PageHeader
@@ -17,14 +40,69 @@ export default function DashboardPage() {
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard title="Total applied" value={7} hint="Excluding wishlist" icon={Briefcase} />
-        <StatCard title="Interviews" value={2} hint="Currently in progress" icon={CalendarCheck} />
-        <StatCard title="Offers" value={1} hint="Waiting for your reply" icon={Gift} />
-        <StatCard title="Response rate" value="57%" hint="Interview, offer or rejected" icon={TrendingUp} />
+        <StatCard
+          title="Total applied"
+          value={applied.length}
+          hint="Excluding wishlist"
+          icon={Briefcase}
+        />
+        <StatCard
+          title="Interviews"
+          value={interviews}
+          hint="Currently in progress"
+          icon={CalendarCheck}
+        />
+        <StatCard
+          title="Offers"
+          value={offers}
+          hint="Waiting for your reply"
+          icon={Gift}
+        />
+        <StatCard
+          title="Response rate"
+          value={responseRate}
+          hint="Interview, offer or rejected"
+          icon={TrendingUp}
+        />
       </div>
 
-      <div className="mt-6">
-        <ApplicationsTable applications={mockApplications} />
+      <div className="mt-6 grid gap-6 lg:grid-cols-5">
+        <Card className="lg:col-span-3">
+          <CardHeader>
+            <CardTitle>Applications per week</CardTitle>
+            <CardDescription>The real chart is built in Phase 5.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex h-56 items-center justify-center rounded-md border border-dashed text-sm text-muted-foreground">
+              Chart goes here
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Recent applications</CardTitle>
+            <CardDescription>Your latest five.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-4">
+              {recent.map((app) => (
+                <li
+                  key={app.id}
+                  className="flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate font-medium">{app.company}</p>
+                    <p className="truncate text-sm text-muted-foreground">
+                      {app.role}
+                    </p>
+                  </div>
+                  <StatusBadge status={app.status} />
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
       </div>
     </div>
   )
