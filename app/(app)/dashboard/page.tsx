@@ -11,13 +11,18 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { mockApplications } from "@/lib/mock-data"
+import { getApplications } from "@/lib/queries"
+import { getUserId } from "@/lib/session"
 
-export default function DashboardPage() {
-  const applied = mockApplications.filter((a) => a.status !== "wishlist")
-  const interviews = mockApplications.filter((a) => a.status === "interview").length
-  const offers = mockApplications.filter((a) => a.status === "offer").length
-  const rejected = mockApplications.filter((a) => a.status === "rejected").length
+export const dynamic = "force-dynamic"
+
+export default async function DashboardPage() {
+  const userId = await getUserId()
+  const applications = await getApplications(userId)
+  const applied = applications.filter((a) => a.status !== "wishlist")
+  const interviews = applications.filter((a) => a.status === "interview").length
+  const offers = applications.filter((a) => a.status === "offer").length
+  const rejected = applications.filter((a) => a.status === "rejected").length
 
   const responses = interviews + offers + rejected
   const responseRate =
@@ -25,7 +30,7 @@ export default function DashboardPage() {
       ? "—"
       : Math.round((responses / applied.length) * 100) + "%"
 
-  const recent = [...mockApplications]
+  const recent = [...applications]
     .filter((a) => a.appliedOn)
     .sort((a, b) => (b.appliedOn ?? "").localeCompare(a.appliedOn ?? ""))
     .slice(0, 5)

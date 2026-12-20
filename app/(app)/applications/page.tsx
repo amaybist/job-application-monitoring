@@ -1,9 +1,15 @@
 import { AddApplicationButton } from "@/components/add-application-button"
 import { ApplicationsList } from "@/components/applications-list"
 import { PageHeader } from "@/components/page-header"
-import { mockApplications } from "@/lib/mock-data"
+import { getApplications } from "@/lib/queries"
+import { getUserId } from "@/lib/session"
 
-export default function ApplicationsPage() {
+export const dynamic = "force-dynamic"
+
+export default async function ApplicationsPage() {
+  const userId = await getUserId()
+  const applications = await getApplications(userId)
+
   return (
     <div>
       <PageHeader
@@ -13,7 +19,7 @@ export default function ApplicationsPage() {
         <AddApplicationButton />
       </PageHeader>
 
-      <ApplicationsList applications={mockApplications} />
+      <ApplicationsList applications={applications} />
     </div>
   )
 }
