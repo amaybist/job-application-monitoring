@@ -2,9 +2,14 @@ import { AddApplicationButton } from "@/components/add-application-button"
 import { ApplicationCard } from "@/components/application-card"
 import { PageHeader } from "@/components/page-header"
 import { STATUSES, STATUS_LABELS } from "@/lib/constants"
-import { mockApplications } from "@/lib/mock-data"
+import { getApplications } from "@/lib/queries"
+import { getUserId } from "@/lib/session"
 
-export default function BoardPage() {
+export const dynamic = "force-dynamic"
+
+export default async function BoardPage() {
+  const userId = await getUserId()
+  const applications = await getApplications(userId)
   return (
     <div>
       <PageHeader
@@ -16,7 +21,7 @@ export default function BoardPage() {
 
       <div className="flex gap-4 overflow-x-auto pb-4">
         {STATUSES.map((status) => {
-          const items = mockApplications.filter((a) => a.status === status)
+          const items = applications.filter((a) => a.status === status)
 
           return (
             <section
