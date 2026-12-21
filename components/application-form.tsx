@@ -22,7 +22,11 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import { createApplication, type FormState } from "@/lib/actions"
+import {
+  createApplication,
+  updateApplication,
+  type FormState,
+} from "@/lib/actions"
 import { STATUSES, STATUS_LABELS } from "@/lib/constants"
 import type { Application } from "@/lib/mock-data"
 
@@ -44,8 +48,8 @@ type FormBodyProps = {
 }
 
 function ApplicationFormBody({ onOpenChange, application }: FormBodyProps) {
-  const [state, formAction, pending] = useActionState(
-    createApplication,
+    const [state, formAction, pending] = useActionState(
+    application ? updateApplication : createApplication,
     initialState
   )
 
@@ -61,6 +65,7 @@ function ApplicationFormBody({ onOpenChange, application }: FormBodyProps) {
 
   return (
     <form action={formAction} className="grid gap-4">
+      {application && <input type="hidden" name="id" value={application.id} />}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="company">Company</Label>
@@ -170,6 +175,10 @@ function ApplicationFormBody({ onOpenChange, application }: FormBodyProps) {
         <FieldError messages={errors.notes} />
       </div>
 
+            {state.message && !state.success && (
+        <p className="text-sm text-destructive">{state.message}</p>
+      )}
+      
       <DialogFooter>
         <Button
           type="button"

@@ -71,7 +71,17 @@ export function ApplicationsList({
         Showing {filtered.length} of {applications.length}
       </p>
 
-      <ApplicationsTable applications={filtered} />
+            <ApplicationsTable
+        applications={filtered}
+        emptyTitle={
+          applications.length === 0 ? "No applications yet" : "No matches found"
+        }
+        emptyDescription={
+          applications.length === 0
+            ? "Click Add application to track your first job."
+            : "Try a different search or status filter."
+        }
+      />
     </div>
   )
 }
