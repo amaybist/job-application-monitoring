@@ -10,6 +10,9 @@ import {
 } from "drizzle-orm/pg-core"
 
 import { STATUSES } from "../lib/constants"
+import { user } from "./auth-schema"
+
+export * from "./auth-schema"
 
 export const statusEnum = pgEnum("application_status", STATUSES)
 
@@ -17,7 +20,9 @@ export const application = pgTable(
   "application",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    userId: text("user_id").notNull(),
+        userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
     company: text("company").notNull(),
     role: text("role").notNull(),
     status: statusEnum("status").notNull().default("applied"),

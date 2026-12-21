@@ -5,15 +5,18 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { requireUser } from "@/lib/session"
 
-export default function AppLayout({
+export default async function AppLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const user = await requireUser()
+
   return (
     <SidebarProvider>
-      <AppSidebar />
+      <AppSidebar user={{ name: user.name, email: user.email }} />
       <SidebarInset className="min-w-0">
         <header className="flex h-14 items-center gap-2 border-b px-4">
           <SidebarTrigger />
@@ -24,4 +27,4 @@ export default function AppLayout({
       </SidebarInset>
     </SidebarProvider>
   )
-}
+} 

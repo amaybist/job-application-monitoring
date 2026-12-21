@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Briefcase, Columns3, LayoutDashboard, List } from "lucide-react"
-
+import { UserMenu } from "@/components/user-menu"
 import {
   Sidebar,
   SidebarContent,
@@ -23,7 +23,11 @@ const navItems = [
   { title: "Board", href: "/board", icon: Columns3 },
 ]
 
-export function AppSidebar() {
+export function AppSidebar({
+  user,
+}: {
+  user: { name: string; email: string }
+}) {
   const pathname = usePathname()
 
   return (
@@ -59,9 +63,7 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
-        <div className="px-2 py-1.5 text-sm text-muted-foreground">
-          Account (added in Phase 4)
-        </div>
+        <UserMenu name={user.name} email={user.email} />
       </SidebarFooter>
     </Sidebar>
   )

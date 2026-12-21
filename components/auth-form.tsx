@@ -1,7 +1,9 @@
 "use client"
 
-import Link from "next/link"
 import { Briefcase } from "lucide-react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -13,9 +15,44 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { authClient } from "@/lib/auth-client"
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const isSignup = mode === "signup"
+  const router = useRouter()
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setError(null)
+
+    const form = new FormData(e.currentTarget)
+    const name = String(form.get("name") ?? "").trim()
+    const email = String(form.get("email") ?? "").trim()
+    const password = String(form.get("password") ?? "")
+
+    setPending(true)
+    try {
+      const result = isSignup
+        ? await authClient.signUp.email({ name, email, password })
+        : await authClient.signIn.email({ email, password })
+
+      if (result.error) {
+        setError(
+          result.error.message ?? "Something went wrong. Please try again."
+        )
+        return
+      }
+
+      router.push("/dashboard")
+      router.refresh()
+    } catch {
+      setError("Could not reach the server. Check your connection and try again.")
+    } finally {
+      setPending(false)
+    }
+  }
 
   return (
     <div className="w-full max-w-sm space-y-6">
@@ -38,13 +75,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form
-            className="grid gap-4"
-            onSubmit={(e) => {
-              e.preventDefault()
-              // Phase 4 replaces this with a real login or signup call
-            }}
-          >
+          <form className="grid gap-4" onSubmit={handleSubmit}>
             {isSignup && (
               <div className="grid gap-2">
                 <Label htmlFor="name">Name</Label>
@@ -74,10 +105,27 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
                 minLength={isSignup ? 8 : undefined}
                 required
               />
+              {isSignup && (
+                <p className="text-xs text-muted-foreground">
+                  Use at least 8 characters.
+                </p>
+              )}
             </div>
 
-            <Button type="submit" className="w-full">
-              {isSignup ? "Create account" : "Log in"}
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
+
+            <Button type="submit" className="w-full" disabled={pending}>
+              {pending
+                ? isSignup
+                  ? "Creating account..."
+                  : "Logging in..."
+                : isSignup
+                  ? "Create account"
+                  : "Log in"}
             </Button>
           </form>
 
