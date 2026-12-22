@@ -8,6 +8,7 @@ import { db } from "@/db"
 import { application } from "@/db/schema"
 import { getUserId } from "@/lib/session"
 import { applicationSchema } from "@/lib/validations"
+import { STATUSES } from "@/lib/constants"
 
 export type FormState = {
   success?: boolean
@@ -142,6 +143,34 @@ export async function deleteApplication(
     .returning({ id: application.id })
 
   if (deleted.length === 0) {
+    return { success: false, message: "Application not found." }
+  }
+
+  refresh()
+  return { success: true }
+}
+
+export async function updateApplicationStatus(
+  id: string,
+  status: string
+): Promise<{ success: boolean; message?: string }> {
+  const userId = await getUserId()
+
+  const parsedId = idSchema.safeParse(id)
+  const parsedStatus = z.enum(STATUSES).safeParse(status)
+  if (!parsedId.success || !parsedStatus.success) {
+    return { success: false, message: "Invalid request." }
+  }
+
+  const updated = await db
+    .update(application)
+    .set({ status: parsedStatus.data })
+    .where(
+      and(eq(application.id, parsedId.data), eq(application.userId, userId))
+    )
+    .returning({ id: application.id })
+
+  if (updated.length === 0) {
     return { success: false, message: "Application not found." }
   }
 
