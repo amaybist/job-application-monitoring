@@ -60,7 +60,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <Briefcase className="size-5" />
         </div>
-        <span className="text-xl font-semibold">Job Tracker</span>
+        <h1 className="text-xl font-semibold">Job Tracker</h1>
       </div>
 
       <Card>

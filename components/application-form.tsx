@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect } from "react"
 import { toast } from "sonner"
-import { UserMenu } from "@/components/user-menu"
+
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -178,7 +178,7 @@ function ApplicationFormBody({ onOpenChange, application }: FormBodyProps) {
             {state.message && !state.success && (
         <p className="text-sm text-destructive">{state.message}</p>
       )}
-
+      
       <DialogFooter>
         <Button
           type="button"
@@ -208,7 +208,7 @@ export function ApplicationForm({
 }: ApplicationFormProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>
             {application ? "Edit application" : "Add application"}

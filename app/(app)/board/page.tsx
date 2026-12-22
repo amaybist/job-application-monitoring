@@ -4,6 +4,8 @@ import { PageHeader } from "@/components/page-header"
 import { getApplications } from "@/lib/queries"
 import { getUserId } from "@/lib/session"
 
+export const metadata = { title: "Board" }
+
 export const dynamic = "force-dynamic"
 
 export default async function BoardPage() {
