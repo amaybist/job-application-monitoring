@@ -1,0 +1,8 @@
+ components/add-application-button.tsx    | 2 [32m+[m[31m-[m
+ components/applications-list.tsx         | 2 [32m+[m[31m-[m
+ components/applications-table.tsx        | 2 [32m+[m[31m-[m
+ components/delete-application-dialog.tsx | 2 [32m+[m[31m-[m
+ components/page-header.tsx               | 2 [32m+[m[31m-[m
+ components/stat-card.tsx                 | 2 [32m+[m[31m-[m
+ components/status-badge.tsx              | 2 [32m+[m[31m-[m
+ 7 files changed, 7 insertions(+), 7 deletions(-)

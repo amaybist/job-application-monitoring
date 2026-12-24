@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react"
-import { UserMenu } from "@/components/user-menu"
+
 import { Card } from "@/components/ui/card"
 
 type StatCardProps = {

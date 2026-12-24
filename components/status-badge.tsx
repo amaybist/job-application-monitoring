@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge"
 import { STATUS_LABELS, type Status } from "@/lib/constants"
 import { cn } from "@/lib/utils"
-import { UserMenu } from "@/components/user-menu"
+
 
 const statusStyles: Record<Status, string> = {
   wishlist:
